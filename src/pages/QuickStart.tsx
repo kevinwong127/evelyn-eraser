@@ -296,11 +296,11 @@ const QuickStart = () => {
 
   const addFiles = useCallback(async (files: FileList | null) => {
     if (!files) return;
-    const maxSize = 10 * 1024 * 1024;
+    const maxSize = 30 * 1024 * 1024;
 
     for (const file of Array.from(files)) {
       if (file.size > maxSize) {
-        toast({ title: "檔案太大", description: `${file.name} 超過 10MB`, variant: "destructive" });
+        toast({ title: "檔案太大", description: `${file.name} 超過 30MB`, variant: "destructive" });
         continue;
       }
 
