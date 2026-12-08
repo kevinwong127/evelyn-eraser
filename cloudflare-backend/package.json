@@ -2,6 +2,9 @@
   "name": "evelyn-eraser-cloudflare-api",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
   "devDependencies": {
     "wrangler": "4.171.0"
   }
