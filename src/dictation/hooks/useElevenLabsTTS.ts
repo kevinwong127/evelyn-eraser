@@ -36,7 +36,7 @@ export function getVoicesForLanguage(lang: DictationLanguage): ElevenLabsVoice[]
   return ELEVENLABS_VOICES.filter(v => v.languages.includes(lang));
 }
 
-const TTS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts`;
+const TTS_URL = `${import.meta.env.VITE_AI_API_BASE_URL || "https://evelyn-eraser-api.kevinwong127.workers.dev"}/elevenlabs-tts`;
 
 export function useElevenLabsTTS() {
   const [speaking, setSpeaking] = useState(false);

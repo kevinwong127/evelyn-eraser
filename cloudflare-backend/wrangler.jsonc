@@ -5,6 +5,10 @@
   "compatibility_date": "2026-12-07",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "vars": {
+    "SUPABASE_URL": "https://pjvirpefdbvvhbhlvfby.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_BKtJhZbtDBprCeNAd0VHqQ_67KHLBwK"
+  },
   "observability": {
     "enabled": true
   }

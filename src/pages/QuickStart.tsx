@@ -200,7 +200,8 @@ async function invokeWithTimeout(fnName: string, body: any, timeoutMs = 120000) 
     const timer = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/${fnName}`;
+      const apiBase = import.meta.env.VITE_AI_API_BASE_URL || "https://evelyn-eraser-api.kevinwong127.workers.dev";
+      const url = `${apiBase}/${fnName}`;
       const resp = await fetch(url, {
         method: "POST",
         headers: {

@@ -3,7 +3,7 @@ import { ArrowLeft, Camera, Upload, Send, Lightbulb, CheckCircle2, XCircle, Imag
 import { Button } from "@/components/ui/button";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { supabase } from "@/integrations/supabase/client";
+import { invokeAiFunction } from "@/integrations/ai";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import AuthGuard from "@/components/AuthGuard";
@@ -165,21 +165,13 @@ const HomeworkCheckInner = () => {
     }, 500);
 
     try {
-      const { data, error } = await supabase.functions.invoke("check-homework", {
-        body: {
-          question_text: questionText,
-          user_answer: userAnswer || "",
-          mode: hintMode ? "hint" : "full",
-          lang,
-          imageBase64,
-        },
+      const data = await invokeAiFunction<any>("check-homework", {
+        question_text: questionText,
+        user_answer: userAnswer || "",
+        mode: hintMode ? "hint" : "full",
+        lang,
+        imageBase64,
       });
-
-      if (error) {
-        let msg = error.message;
-        try { const b = await (error as any).context?.json?.(); if (b?.error) msg = b.error; } catch { /* ignore */ }
-        throw new Error(msg);
-      }
 
       // Safely parse response
       const safe: CheckResponse = {
